@@ -44,12 +44,18 @@ export async function processConversion(job: Job<ConversionJobData>) {
       quality: parameters?.quality || "medium" as "low" | "medium" | "high",
     }
 
-    // Get file URLs - TODO: Generate signed URLs from S3
-    const fileUrls = files.map(f => {
-      if (f.s3Url) return f.s3Url
-      // For now, return placeholder - should be actual S3 signed URL
-      return `https://s3.autoflux.fr/${f.s3Bucket}/${f.s3Key}`
-    })
+    // Get signed URLs for input files
+    const { s3Service } = await import("../../backend/src/services/s3.service")
+    const fileUrls = await Promise.all(
+      files.map(async (f) => {
+        try {
+          return await s3Service.getSignedUrl(f.s3Key, 3600)
+        } catch (error) {
+          console.error(`Error generating signed URL for file ${f.id}:`, error)
+          return f.s3Url || ""
+        }
+      })
+    )
     
     job.progress(40)
 
@@ -57,15 +63,44 @@ export async function processConversion(job: Job<ConversionJobData>) {
 
     job.progress(80)
 
-    // Create output file records
+    // Download converted files and upload to S3, create file records
+    const { s3Service } = await import("../../backend/src/services/s3.service")
     const outputFiles = await Promise.all(
       convertedUrls.map(async (url, index) => {
-        // TODO: Download and upload to S3, then create file record
-        // For now, store URL directly
-        return {
-          url,
-          format: outputFormat,
-          originalFileId: files[index].id,
+        try {
+          // Download converted file
+          const response = await fetch(url)
+          const buffer = Buffer.from(await response.arrayBuffer())
+
+          // Upload to S3
+          const outputKey = `outputs/${job.data.userId}/${jobId}/${files[index].id}.${outputFormat}`
+          await s3Service.uploadFile(outputKey, buffer, `application/${outputFormat}`)
+
+          // Create file record
+          const outputFile = await prisma.file.create({
+            data: {
+              userId: job.data.userId,
+              filename: `${files[index].filename}.${outputFormat}`,
+              originalFilename: `${files[index].originalFilename}.${outputFormat}`,
+              fileType: outputFormat,
+              fileSize: BigInt(buffer.length),
+              s3Bucket: process.env.AWS_S3_BUCKET_NAME || "autoflux-files",
+              s3Key: outputKey,
+              s3Url: s3Service.getPublicUrl(outputKey),
+              isInput: false,
+              parentFileId: files[index].id,
+            },
+          })
+
+          return {
+            fileId: outputFile.id,
+            url: outputFile.s3Url,
+            format: outputFormat,
+            originalFileId: files[index].id,
+          }
+        } catch (error) {
+          console.error(`Error processing output file ${index}:`, error)
+          throw error
         }
       })
     )

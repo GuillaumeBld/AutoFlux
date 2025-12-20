@@ -14,7 +14,8 @@ router.get("/", async (req, res) => {
     const jobs = await jobService.list(userId)
     res.json({ success: true, data: { jobs } })
   } catch (error) {
-    console.error("Error listing jobs:", error)
+    const { logger } = await import("../utils/logger")
+    logger.error("Error listing jobs", error, { userId: req.user?.id })
     res.status(500).json({ error: "Internal server error" })
   }
 })

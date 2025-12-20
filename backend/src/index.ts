@@ -32,7 +32,11 @@ app.use("/api/stripe", authMiddleware, stripeRouter)
 // Error handler must be last
 app.use(errorHandler)
 
+import { logger } from "./utils/logger"
+
 app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`)
-  console.log(`📡 Environment: ${process.env.NODE_ENV || "development"}`)
+  logger.info("Server started", {
+    port: PORT,
+    environment: process.env.NODE_ENV || "development",
+  })
 })

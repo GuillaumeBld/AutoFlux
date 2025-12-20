@@ -38,7 +38,8 @@ const statusConfig = {
 }
 
 export function JobStatus({ status, className }: JobStatusProps) {
-  const config = statusConfig[status]
+  const statusKey = status as keyof typeof JOB_STATUS
+  const config = statusConfig[statusKey] || statusConfig[JOB_STATUS.QUEUED]
   const Icon = config.icon
   const isProcessing = status === JOB_STATUS.PROCESSING
 
@@ -46,7 +47,7 @@ export function JobStatus({ status, className }: JobStatusProps) {
     <div className={cn("inline-flex items-center gap-2 px-3 py-1.5 rounded-full", config.bgColor, className)}>
       <Icon className={cn("h-4 w-4", config.color, isProcessing && "animate-spin")} />
       <span className={cn("text-sm font-medium", config.color)}>
-        {JOB_STATUS_LABELS[status]}
+        {JOB_STATUS_LABELS[statusKey] || status}
       </span>
     </div>
   )
