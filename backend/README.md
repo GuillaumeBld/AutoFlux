@@ -1,72 +1,77 @@
 # AutoFlux Backend
 
-API backend pour AutoFlux construit avec Express.js, TypeScript et Prisma.
+Backend API pour AutoFlux - Traitement automatisé de fichiers AutoCAD DWG
 
-## Prérequis
+## Technologies
 
 - Node.js 20+
-- PostgreSQL 15+
-- npm ou yarn
+- Express.js
+- TypeScript
+- PostgreSQL (Prisma ORM)
+- Redis (Bull Queue)
+- Stripe (Paiements)
 
-## Installation
+## Configuration
 
+1. Copiez `.env.example` vers `.env` et configurez :
 ```bash
-# Installer les dépendances
+DATABASE_URL="postgresql://user:password@localhost:5432/autoflux"
+REDIS_HOST="localhost"
+REDIS_PORT="6379"
+STRIPE_SECRET_KEY="sk_test_..."
+STRIPE_WEBHOOK_SECRET="whsec_..."
+FRONTEND_URL="http://localhost:3000"
+```
+
+2. Installez les dépendances :
+```bash
 npm install
+```
 
-# Configurer les variables d'environnement
-cp .env.example .env
-# Éditer .env avec vos valeurs
+3. Générez le client Prisma :
+```bash
+npm run prisma:generate
+```
 
-# Générer le client Prisma
-npm run db:generate
-
-# Appliquer les migrations
-npm run db:migrate
+4. Exécutez les migrations :
+```bash
+npm run prisma:migrate
 ```
 
 ## Développement
 
 ```bash
-# Démarrer en mode développement (avec hot reload)
 npm run dev
-
-# Build pour la production
-npm run build
-
-# Démarrer en production
-npm start
 ```
 
-## Base de Données
+Le serveur démarre sur `http://localhost:3001`
 
-Le backend utilise Prisma ORM avec PostgreSQL. 
+## Tests
 
-Voir [prisma/README.md](./prisma/README.md) pour plus de détails sur les migrations et la configuration de la base de données.
+```bash
+# Tous les tests
+npm test
 
-### Déploiement Dokploy
+# Mode watch
+npm run test:watch
 
-Pour le déploiement sur Dokploy :
-
-1. Assurez-vous que `DATABASE_URL` est configurée dans les variables d'environnement du projet Dokploy
-2. Les migrations seront appliquées automatiquement via `npm run db:migrate:deploy` dans le script de build
+# Avec coverage
+npm run test:coverage
+```
 
 ## Structure
 
-```
-backend/
-├── src/
-│   ├── config/
-│   │   └── database.ts      # Configuration Prisma
-│   └── index.ts             # Point d'entrée (à créer)
-├── prisma/
-│   ├── schema.prisma        # Schéma de base de données
-│   └── migrations/          # Migrations SQL
-├── package.json
-└── tsconfig.json
-```
+- `src/config/` - Configuration (database, queue)
+- `src/routes/` - Routes Express
+- `src/services/` - Services métier
+- `src/middleware/` - Middleware Express
+- `prisma/` - Schéma et migrations Prisma
 
-## Variables d'Environnement
+## API Routes
 
-Voir [ENV_SETUP.md](./ENV_SETUP.md) pour la documentation complète des variables d'environnement.
-
+- `GET /health` - Health check
+- `POST /api/jobs` - Créer un job
+- `GET /api/jobs` - Lister les jobs
+- `GET /api/jobs/:id` - Détails d'un job
+- `POST /api/stripe/create-checkout-session` - Créer session checkout Stripe
+- `POST /api/stripe/webhook` - Webhook Stripe
