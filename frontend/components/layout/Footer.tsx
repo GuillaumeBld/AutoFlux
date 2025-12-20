@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Zap } from "lucide-react"
+import { Logo } from "@/components/ui/Logo"
 
 export function Footer() {
   return (
@@ -7,12 +7,7 @@ export function Footer() {
       <div className="container py-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-gray-400 via-gray-300 to-white shadow-[0_2px_8px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.2)] border border-white/20">
-                <Zap className="h-4 w-4 text-white" />
-              </div>
-              <span className="font-bold text-gradient">AutoFlux</span>
-            </div>
+            <Logo size="sm" />
             <p className="text-sm text-gray-400">
               Plateforme SaaS pour le traitement automatisé de fichiers AutoCAD DWG.
             </p>

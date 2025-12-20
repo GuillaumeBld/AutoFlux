@@ -1,42 +1,59 @@
 "use client"
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { useQuery } from "@tanstack/react-query"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Briefcase, FileText, CheckCircle2, Clock, TrendingUp } from "lucide-react"
 import { JobList } from "@/components/jobs/JobList"
+import { jobs } from "@/lib/api"
 import { cn } from "@/lib/utils"
-
-const stats = [
-  {
-    title: "Jobs actifs",
-    value: "12",
-    description: "+3 ce mois",
-    icon: Briefcase,
-    trend: "up",
-  },
-  {
-    title: "Fichiers traités",
-    value: "1,234",
-    description: "+12% ce mois",
-    icon: FileText,
-    trend: "up",
-  },
-  {
-    title: "Taux de réussite",
-    value: "98.5%",
-    description: "+2.1% ce mois",
-    icon: CheckCircle2,
-    trend: "up",
-  },
-  {
-    title: "Temps moyen",
-    value: "2.3 min",
-    description: "-0.5 min ce mois",
-    icon: Clock,
-    trend: "down",
-  },
-]
+import { Loader2 } from "lucide-react"
 
 export default function DashboardPage() {
+  const { data: jobsData } = useQuery({
+    queryKey: ["jobs"],
+    queryFn: async () => {
+      const res = await jobs.list()
+      return res
+    },
+  })
+
+  const jobsList = jobsData?.data?.jobs || []
+  const completed = jobsList.filter((j: any) => j.status === "completed").length
+  const processing = jobsList.filter((j: any) => j.status === "processing" || j.status === "queued").length
+  const totalFiles = jobsList.reduce((acc: number, job: any) => acc + (job.inputFiles?.length || 0), 0)
+  const successRate = jobsList.length > 0 ? ((completed / jobsList.length) * 100).toFixed(1) : 0
+
+  const stats = [
+    {
+      title: "Jobs actifs",
+      value: processing.toString(),
+      description: `${jobsList.length} au total`,
+      icon: Briefcase,
+      trend: "up" as const,
+    },
+    {
+      title: "Fichiers traités",
+      value: totalFiles.toString(),
+      description: "Total",
+      icon: FileText,
+      trend: "up" as const,
+    },
+    {
+      title: "Taux de réussite",
+      value: `${successRate}%`,
+      description: `${completed} terminés`,
+      icon: CheckCircle2,
+      trend: "up" as const,
+    },
+    {
+      title: "Jobs terminés",
+      value: completed.toString(),
+      description: "Au total",
+      icon: Clock,
+      trend: "up" as const,
+    },
+  ]
+
   return (
     <div className="space-y-8">
       <div>
@@ -81,4 +98,3 @@ export default function DashboardPage() {
     </div>
   )
 }
-

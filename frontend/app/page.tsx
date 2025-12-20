@@ -2,7 +2,8 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Navbar } from "@/components/layout/Navbar"
 import { Footer } from "@/components/layout/Footer"
-import { Zap, FileText, Clock, Shield, ArrowRight } from "lucide-react"
+import { Logo } from "@/components/ui/Logo"
+import { FileText, Clock, Shield, ArrowRight } from "lucide-react"
 
 export default function HomePage() {
   return (
@@ -13,9 +14,7 @@ export default function HomePage() {
         {/* Hero Section */}
         <section className="container py-24 md:py-32">
           <div className="flex flex-col items-center gap-8 text-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-gray-400 via-gray-300 to-white shadow-[0_8px_24px_rgba(0,0,0,0.7),inset_0_2px_0_rgba(255,255,255,0.3)] border-2 border-white/30">
-              <Zap className="h-10 w-10 text-white" />
-            </div>
+            <Logo size="lg" showText={false} className="mb-4" />
             <h1 className="text-4xl font-bold tracking-tight sm:text-6xl md:text-7xl">
               Automatisez vos{" "}
               <span className="text-gradient">fichiers AutoCAD</span>
@@ -41,12 +40,12 @@ export default function HomePage() {
         {/* Features Section */}
         <section className="container py-24 border-t border-gray-800">
           <div className="grid gap-8 md:grid-cols-3">
-            <div className="flex flex-col gap-4 p-6 rounded-lg border border-gray-800 bg-black/50 hover:border-gray-600 transition-colors">
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-gray-800 border border-gray-700">
-                <FileText className="h-6 w-6 text-gray-300" />
+            <div className="flex flex-col gap-4 p-6 rounded-xl border-2 border-gray-700/50 bg-black/60 backdrop-blur-sm hover:border-gray-500/80 hover:shadow-[0_12px_32px_rgba(0,0,0,0.7)] hover:scale-[1.02] hover:-translate-y-1 transition-all duration-200 ease-out shadow-[0_4px_16px_rgba(0,0,0,0.4)] cursor-pointer group">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gray-800/80 border-2 border-gray-600/50 shadow-[0_4px_12px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.1)] group-hover:scale-110 group-hover:border-gray-500/70 transition-all duration-200">
+                <FileText className="h-6 w-6 text-gray-300 group-hover:text-white group-hover:scale-110 transition-all duration-200" />
               </div>
-              <h3 className="text-xl font-semibold">Traitement par lots</h3>
-              <p className="text-gray-400">
+              <h3 className="text-xl font-semibold group-hover:text-white transition-colors duration-200">Traitement par lots</h3>
+              <p className="text-gray-400 group-hover:text-gray-300 transition-colors duration-200">
                 Traitez des centaines de fichiers DWG simultanément avec notre système de file d&apos;attente performant.
               </p>
             </div>

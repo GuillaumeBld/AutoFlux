@@ -37,7 +37,7 @@ export function JobList() {
             </p>
           </div>
           <Button variant="gradient" size="lg" asChild>
-            <Link href="/dashboard?new=job">
+            <Link href="/dashboard/jobs/new">
               <Plus className="h-5 w-5 mr-2" />
               Nouveau Job
             </Link>
@@ -46,7 +46,7 @@ export function JobList() {
         <div className="text-center py-12">
           <p className="text-muted-foreground mb-4">Aucun job pour le moment</p>
           <Button variant="gradient" asChild>
-            <Link href="/dashboard?new=job">
+            <Link href="/dashboard/jobs/new">
               <Plus className="h-5 w-5 mr-2" />
               Créer votre premier job
             </Link>

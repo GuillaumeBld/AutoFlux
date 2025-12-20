@@ -36,6 +36,9 @@ export async function POST(req: NextRequest) {
     },
   })
 
+  // TODO: Add to queue via backend API or trigger worker
+  // For now, queue will be processed separately
+
   return NextResponse.json({ success: true, data: { job } }, { status: 201 })
 }
 

@@ -22,9 +22,14 @@ const jobSchema = z.object({
 
 type JobFormData = z.infer<typeof jobSchema>
 
-export function JobForm({ fileIds }: { fileIds: string[] }) {
+interface JobFormProps {
+  fileIds?: string[]
+}
+
+export function JobForm({ fileIds: initialFileIds = [] }: JobFormProps) {
   const router = useRouter()
   const queryClient = useQueryClient()
+  const [uploadedFileIds, setUploadedFileIds] = useState<string[]>(initialFileIds)
   const [error, setError] = useState<string>()
 
   const {
@@ -39,17 +44,22 @@ export function JobForm({ fileIds }: { fileIds: string[] }) {
   })
 
   const onSubmit = async (data: JobFormData) => {
+    if (uploadedFileIds.length === 0) {
+      setError("Veuillez uploader au moins un fichier")
+      return
+    }
+
     setError(undefined)
     try {
       const result = await jobs.create({
         jobType: data.jobType,
-        inputFiles: fileIds.map(id => ({ fileId: id })),
+        inputFiles: uploadedFileIds.map(id => ({ fileId: id })),
         parameters: data.parameters,
       })
 
       if (result.success) {
         queryClient.invalidateQueries({ queryKey: ["jobs"] })
-        router.push("/jobs")
+        router.push("/dashboard/jobs")
       } else {
         setError(result.error || "Erreur lors de la création du job")
       }
@@ -86,18 +96,19 @@ export function JobForm({ fileIds }: { fileIds: string[] }) {
             )}
           </div>
 
-          {fileIds.length === 0 && (
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Fichiers DWG</label>
-              <FileUpload />
-            </div>
-          )}
-
-          {fileIds.length > 0 && (
-            <div className="rounded-lg bg-muted p-4">
-              <p className="text-sm font-medium mb-2">{fileIds.length} fichier(s) sélectionné(s)</p>
-            </div>
-          )}
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Fichiers DWG</label>
+            <FileUpload 
+              onFileUploaded={(fileId) => {
+                setUploadedFileIds((prev) => [...prev, fileId])
+              }}
+            />
+            {uploadedFileIds.length > 0 && (
+              <div className="rounded-lg bg-muted p-3 mt-2">
+                <p className="text-sm font-medium">{uploadedFileIds.length} fichier(s) prêt(s)</p>
+              </div>
+            )}
+          </div>
 
           {error && (
             <p className="text-sm text-destructive">{error}</p>

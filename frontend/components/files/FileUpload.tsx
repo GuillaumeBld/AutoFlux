@@ -1,21 +1,27 @@
 "use client"
 
 import { useState, useCallback } from "react"
-import { Upload, File, X, CheckCircle2 } from "lucide-react"
+import { Upload, File, X, CheckCircle2, AlertCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { Card } from "@/components/ui/card"
 import { formatFileSize } from "@/lib/utils"
 import { cn } from "@/lib/utils"
+import { files } from "@/lib/api"
 
 interface FileWithProgress {
+  id?: string
   file: File
   progress: number
   status: "uploading" | "completed" | "error"
 }
 
-export function FileUpload() {
-  const [files, setFiles] = useState<FileWithProgress[]>([])
+interface FileUploadProps {
+  onFileUploaded?: (fileId: string) => void
+}
+
+export function FileUpload({ onFileUploaded }: FileUploadProps) {
+  const [fileObjects, setFileObjects] = useState<FileWithProgress[]>([])
   const [isDragging, setIsDragging] = useState(false)
 
   const handleDragOver = useCallback((e: React.DragEvent) => {
@@ -49,33 +55,49 @@ export function FileUpload() {
   }
 
   const handleFiles = async (newFiles: File[]) => {
-    const fileObjects: FileWithProgress[] = newFiles.map((file) => ({
+    const newFileObjects: FileWithProgress[] = newFiles.map((file) => ({
       file,
       progress: 0,
       status: "uploading" as const,
     }))
     
-    setFiles((prev) => [...prev, ...fileObjects])
+    setFileObjects((prev) => [...prev, ...newFileObjects])
     
     // Upload files
-    const { files: uploadFiles } = await import("@/lib/api")
-    fileObjects.forEach(async (fileObj, index) => {
+    newFileObjects.forEach(async (fileObj, index) => {
       try {
-        const fileIndex = files.length + index
-        await uploadFiles.upload(fileObj.file, (progress) => {
-          setFiles((prev) => {
+        const result = await files.upload(fileObj.file, (progress) => {
+          setFileObjects((prev) => {
             const updated = [...prev]
-            updated[fileIndex].progress = progress
-            if (progress === 100) {
-              updated[fileIndex].status = "completed"
+            const fileIndex = prev.length - newFileObjects.length + index
+            if (updated[fileIndex]) {
+              updated[fileIndex].progress = progress
+              if (progress === 100) {
+                updated[fileIndex].status = "completed"
+              }
             }
             return updated
           })
         })
+
+        if (result?.data?.file?.id) {
+          setFileObjects((prev) => {
+            const updated = [...prev]
+            const fileIndex = prev.length - newFileObjects.length + index
+            if (updated[fileIndex]) {
+              updated[fileIndex].id = result.data.file.id
+            }
+            return updated
+          })
+          onFileUploaded?.(result.data.file.id)
+        }
       } catch (error) {
-        setFiles((prev) => {
+        setFileObjects((prev) => {
           const updated = [...prev]
-          updated[files.length + index].status = "error"
+          const fileIndex = prev.length - newFileObjects.length + index
+          if (updated[fileIndex]) {
+            updated[fileIndex].status = "error"
+          }
           return updated
         })
       }
@@ -83,8 +105,10 @@ export function FileUpload() {
   }
 
   const removeFile = (index: number) => {
-    setFiles((prev) => prev.filter((_, i) => i !== index))
+    setFileObjects((prev) => prev.filter((_, i) => i !== index))
   }
+
+  const completedFiles = fileObjects.filter((f) => f.status === "completed" && f.id)
 
   return (
     <div className="space-y-4">
@@ -124,13 +148,19 @@ export function FileUpload() {
         </Button>
       </div>
 
-      {files.length > 0 && (
+      {fileObjects.length > 0 && (
         <div className="space-y-2">
-          {files.map((fileObj, index) => (
+          {fileObjects.map((fileObj, index) => (
             <Card key={index} className="p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3 flex-1 min-w-0">
-                  <File className="h-5 w-5 text-muted-foreground flex-shrink-0" />
+                  {fileObj.status === "error" ? (
+                    <AlertCircle className="h-5 w-5 text-destructive flex-shrink-0" />
+                  ) : fileObj.status === "completed" ? (
+                    <CheckCircle2 className="h-5 w-5 text-green-600 flex-shrink-0" />
+                  ) : (
+                    <File className="h-5 w-5 text-muted-foreground flex-shrink-0" />
+                  )}
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium truncate">{fileObj.file.name}</p>
                     <p className="text-xs text-muted-foreground">
@@ -143,9 +173,6 @@ export function FileUpload() {
                     <div className="w-32">
                       <Progress value={fileObj.progress} className="h-2" />
                     </div>
-                  )}
-                  {fileObj.status === "completed" && (
-                    <CheckCircle2 className="h-5 w-5 text-green-600" />
                   )}
                   <Button
                     variant="ghost"
@@ -160,7 +187,10 @@ export function FileUpload() {
           ))}
         </div>
       )}
+
+      {completedFiles.length > 0 && (
+        <input type="hidden" name="fileIds" value={JSON.stringify(completedFiles.map(f => f.id))} />
+      )}
     </div>
   )
 }
-
