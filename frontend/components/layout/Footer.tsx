@@ -15,19 +15,19 @@ export function Footer() {
           
           <div>
             <h3 className="font-semibold mb-4">Produit</h3>
-            <ul className="space-y-2 text-sm text-muted-foreground">
+            <ul className="space-y-2 text-sm text-gray-400">
               <li>
-                <Link href="/features" className="hover:text-foreground transition-colors">
+                <Link href="/features" className="hover:text-white transition-colors duration-150">
                   Fonctionnalités
                 </Link>
               </li>
               <li>
-                <Link href="/pricing" className="hover:text-foreground transition-colors">
+                <Link href="/pricing" className="hover:text-white transition-colors duration-150">
                   Tarification
                 </Link>
               </li>
               <li>
-                <Link href="/docs" className="hover:text-foreground transition-colors">
+                <Link href="/docs" className="hover:text-white transition-colors duration-150">
                   Documentation
                 </Link>
               </li>
@@ -35,20 +35,20 @@ export function Footer() {
           </div>
           
           <div>
-            <h3 className="font-semibold mb-4">Support</h3>
-            <ul className="space-y-2 text-sm text-muted-foreground">
+            <h3 className="font-semibold mb-4 text-white">Support</h3>
+            <ul className="space-y-2 text-sm text-gray-400">
               <li>
-                <Link href="/help" className="hover:text-foreground transition-colors">
+                <Link href="/help" className="hover:text-white transition-colors duration-150">
                   Centre d&apos;aide
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-foreground transition-colors">
+                <Link href="/contact" className="hover:text-white transition-colors duration-150">
                   Contact
                 </Link>
               </li>
               <li>
-                <Link href="/status" className="hover:text-foreground transition-colors">
+                <Link href="/status" className="hover:text-white transition-colors duration-150">
                   Statut
                 </Link>
               </li>
@@ -56,20 +56,20 @@ export function Footer() {
           </div>
           
           <div>
-            <h3 className="font-semibold mb-4">Légal</h3>
-            <ul className="space-y-2 text-sm text-muted-foreground">
+            <h3 className="font-semibold mb-4 text-white">Légal</h3>
+            <ul className="space-y-2 text-sm text-gray-400">
               <li>
-                <Link href="/privacy" className="hover:text-foreground transition-colors">
+                <Link href="/privacy" className="hover:text-white transition-colors duration-150">
                   Confidentialité
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-foreground transition-colors">
+                <Link href="/terms" className="hover:text-white transition-colors duration-150">
                   Conditions
                 </Link>
               </li>
               <li>
-                <Link href="/license" className="hover:text-foreground transition-colors">
+                <Link href="/license" className="hover:text-white transition-colors duration-150">
                   Licence
                 </Link>
               </li>
@@ -77,7 +77,7 @@ export function Footer() {
           </div>
         </div>
         
-        <div className="mt-8 pt-8 border-t text-center text-sm text-muted-foreground">
+        <div className="mt-8 pt-8 border-t border-gray-800 text-center text-sm text-gray-400">
           <p>&copy; {new Date().getFullYear()} AutoFlux. Tous droits réservés.</p>
         </div>
       </div>
