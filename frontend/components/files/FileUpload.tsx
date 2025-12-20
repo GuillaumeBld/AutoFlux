@@ -48,7 +48,7 @@ export function FileUpload() {
     }
   }
 
-  const handleFiles = (newFiles: File[]) => {
+  const handleFiles = async (newFiles: File[]) => {
     const fileObjects: FileWithProgress[] = newFiles.map((file) => ({
       file,
       progress: 0,
@@ -57,21 +57,28 @@ export function FileUpload() {
     
     setFiles((prev) => [...prev, ...fileObjects])
     
-    // Simulate upload progress
-    fileObjects.forEach((fileObj, index) => {
-      const interval = setInterval(() => {
+    // Upload files
+    const { files: uploadFiles } = await import("@/lib/api")
+    fileObjects.forEach(async (fileObj, index) => {
+      try {
+        const fileIndex = files.length + index
+        await uploadFiles.upload(fileObj.file, (progress) => {
+          setFiles((prev) => {
+            const updated = [...prev]
+            updated[fileIndex].progress = progress
+            if (progress === 100) {
+              updated[fileIndex].status = "completed"
+            }
+            return updated
+          })
+        })
+      } catch (error) {
         setFiles((prev) => {
           const updated = [...prev]
-          const fileIndex = prev.length - fileObjects.length + index
-          if (updated[fileIndex].progress < 100) {
-            updated[fileIndex].progress += 10
-          } else {
-            updated[fileIndex].status = "completed"
-            clearInterval(interval)
-          }
+          updated[files.length + index].status = "error"
           return updated
         })
-      }, 200)
+      }
     })
   }
 

@@ -2,6 +2,8 @@ import express from "express"
 import cors from "cors"
 import dotenv from "dotenv"
 import jobsRouter from "./routes/jobs.routes"
+import filesRouter from "./routes/files.routes"
+import { authMiddleware } from "./middleware/auth.middleware"
 
 dotenv.config()
 
@@ -15,7 +17,8 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok" })
 })
 
-app.use("/api/jobs", jobsRouter)
+app.use("/api/jobs", authMiddleware, jobsRouter)
+app.use("/api/files", authMiddleware, filesRouter)
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`)

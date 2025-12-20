@@ -58,7 +58,7 @@ export function JobCard({ job }: JobCardProps) {
   const fileCount = inputFiles?.length || 0
 
   return (
-    <Card className="card-hover group border-gray-800">
+    <Card className="card-hover group border-2 border-gray-700/50 cursor-pointer">
       <CardHeader>
         <div className="flex items-start justify-between">
           <div className="flex-1">
@@ -100,11 +100,14 @@ export function JobCard({ job }: JobCardProps) {
       )}
       
       <CardFooter className="flex justify-between">
-        <Button variant="ghost" size="sm" asChild>
-          <Link href={`/jobs/${id}`}>Voir les détails</Link>
+        <Button variant="ghost" size="sm" asChild className="hover:bg-gray-900/80 hover:scale-105">
+          <Link href={`/jobs/${id}`} className="group/link">
+            Voir les détails
+            <span className="inline-block ml-1 transition-transform duration-150 group-hover/link:translate-x-1">→</span>
+          </Link>
         </Button>
         {status === JOB_STATUS.COMPLETED && (
-          <Button variant="gradient" size="sm">
+          <Button variant="gradient" size="sm" className="hover:scale-105">
             Télécharger
           </Button>
         )}

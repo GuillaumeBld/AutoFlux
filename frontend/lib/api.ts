@@ -1,50 +1,71 @@
-import axios from "axios"
-
-const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001",
-  headers: {
-    "Content-Type": "application/json",
-  },
-})
-
-// Add auth token to requests
-api.interceptors.request.use((config) => {
-  // Token will be added via middleware or manually
-  return config
-})
-
 export const jobs = {
-  list: () => api.get("/api/jobs"),
-  get: (id: string) => api.get(`/api/jobs/${id}`),
-  create: (data: any) => api.post("/api/jobs", data),
-  cancel: (id: string) => api.delete(`/api/jobs/${id}`),
+  list: async () => {
+    const res = await fetch("/api/jobs")
+    return res.json()
+  },
+  get: async (id: string) => {
+    const res = await fetch(`/api/jobs/${id}`)
+    return res.json()
+  },
+  create: async (data: any) => {
+    const res = await fetch("/api/jobs", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    })
+    return res.json()
+  },
+  cancel: async (id: string) => {
+    const res = await fetch(`/api/jobs/${id}`, { method: "DELETE" })
+    return res.json()
+  },
 }
 
 export const files = {
-  list: () => api.get("/api/files"),
-  get: (id: string) => api.get(`/api/files/${id}`),
-  upload: (file: File, onProgress?: (progress: number) => void) => {
+  list: async () => {
+    const res = await fetch("/api/files")
+    return res.json()
+  },
+  get: async (id: string) => {
+    const res = await fetch(`/api/files/${id}`)
+    return res.json()
+  },
+  upload: async (file: File, onProgress?: (progress: number) => void) => {
     const formData = new FormData()
     formData.append("file", file)
-    return api.post("/api/files/upload", formData, {
-      headers: { "Content-Type": "multipart/form-data" },
-      onUploadProgress: (progressEvent) => {
-        if (onProgress && progressEvent.total) {
-          onProgress(Math.round((progressEvent.loaded * 100) / progressEvent.total))
+    
+    const xhr = new XMLHttpRequest()
+    
+    return new Promise((resolve, reject) => {
+      xhr.upload.addEventListener("progress", (e) => {
+        if (e.lengthComputable && onProgress) {
+          onProgress(Math.round((e.loaded * 100) / e.total))
         }
-      },
+      })
+      
+      xhr.addEventListener("load", () => {
+        if (xhr.status === 201) {
+          resolve(JSON.parse(xhr.responseText))
+        } else {
+          reject(new Error("Upload failed"))
+        }
+      })
+      
+      xhr.addEventListener("error", () => reject(new Error("Upload failed")))
+      
+      xhr.open("POST", "/api/files/upload")
+      xhr.send(formData)
     })
   },
-  delete: (id: string) => api.delete(`/api/files/${id}`),
-  download: (id: string) => api.get(`/api/files/${id}/download`),
+  delete: async (id: string) => {
+    const res = await fetch(`/api/files/${id}`, { method: "DELETE" })
+    return res.json()
+  },
 }
 
 export const templates = {
-  list: () => api.get("/api/templates"),
-  get: (id: string) => api.get(`/api/templates/${id}`),
-  create: (data: any) => api.post("/api/templates", data),
-  update: (id: string, data: any) => api.patch(`/api/templates/${id}`, data),
-  delete: (id: string) => api.delete(`/api/templates/${id}`),
+  list: async () => {
+    const res = await fetch("/api/templates")
+    return res.json()
+  },
 }
-
-export default api

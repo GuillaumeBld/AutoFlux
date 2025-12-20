@@ -55,7 +55,15 @@
   }
   
   .card-hover {
-    @apply transition-all duration-300 hover:shadow-2xl hover:shadow-white/5 hover:scale-[1.01] hover:-translate-y-1 hover:border-gray-600/50;
+    @apply transition-all duration-200 ease-out hover:shadow-[0_20px_50px_rgba(0,0,0,0.8)] hover:scale-[1.02] hover:-translate-y-1.5 hover:border-gray-500/80 hover:bg-black/70;
+  }
+  
+  .hover-lift {
+    @apply transition-all duration-150 ease-out hover:-translate-y-1 hover:shadow-lg;
+  }
+  
+  .hover-glow {
+    @apply transition-all duration-200 ease-out hover:shadow-[0_0_20px_rgba(255,255,255,0.1)];
   }
   
   .text-gradient {

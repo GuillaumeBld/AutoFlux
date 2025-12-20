@@ -27,7 +27,7 @@ export function FileList() {
   return (
     <div className="space-y-4">
       {mockFiles.map((file) => (
-        <Card key={file.id} className="card-hover">
+        <Card key={file.id} className="card-hover cursor-pointer group">
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4 flex-1 min-w-0">
@@ -46,11 +46,11 @@ export function FileList() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <Button variant="ghost" size="icon">
-                  <Download className="h-4 w-4" />
+                <Button variant="ghost" size="icon" className="hover:bg-gray-900/80 hover:scale-110 hover:text-white">
+                  <Download className="h-4 w-4 transition-transform duration-150 hover:-translate-y-0.5" />
                 </Button>
-                <Button variant="ghost" size="icon">
-                  <Trash2 className="h-4 w-4" />
+                <Button variant="ghost" size="icon" className="hover:bg-red-900/30 hover:scale-110 hover:text-red-400">
+                  <Trash2 className="h-4 w-4 transition-transform duration-150 hover:rotate-12" />
                 </Button>
               </div>
             </div>

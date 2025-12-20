@@ -3,12 +3,12 @@ import { Zap } from "lucide-react"
 
 export function Footer() {
   return (
-    <footer className="border-t border-gray-800 bg-black/50">
+    <footer className="border-t-2 border-gray-700/50 bg-black/60 backdrop-blur-xl shadow-[0_-4px_20px_rgba(0,0,0,0.4)]">
       <div className="container py-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <div className="flex h-6 w-6 items-center justify-center rounded bg-gradient-to-br from-gray-400 via-gray-300 to-white">
+              <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-gray-400 via-gray-300 to-white shadow-[0_2px_8px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.2)] border border-white/20">
                 <Zap className="h-4 w-4 text-white" />
               </div>
               <span className="font-bold text-gradient">AutoFlux</span>
