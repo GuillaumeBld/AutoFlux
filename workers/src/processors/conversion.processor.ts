@@ -1,5 +1,6 @@
 import { Job } from "bull"
 import { prisma } from "../../backend/src/config/database"
+import { convertAPI } from "../services/convertapi.service"
 
 interface ConversionJobData {
   jobId: string
@@ -20,17 +21,54 @@ export async function processConversion(job: Job<ConversionJobData>) {
   job.progress(10)
 
   try {
-    // TODO: Implement ConvertAPI integration
-    // For now, simulate processing
-    await new Promise((resolve) => setTimeout(resolve, 2000))
+    // Get input files from database
+    const files = await prisma.file.findMany({
+      where: {
+        id: { in: inputFiles.map((f: any) => f.fileId) },
+        userId: job.data.userId,
+      },
+    })
 
-    job.progress(50)
+    if (files.length === 0) {
+      throw new Error("No input files found")
+    }
 
-    // Simulate file conversion
-    const outputFiles = inputFiles.map((file: any) => ({
-      fileId: `output-${file.fileId}`,
-      format: jobType.split("_")[2] || "pdf",
-    }))
+    job.progress(30)
+
+    // Determine output format
+    const outputFormat = jobType.split("_")[2] || "pdf" as "pdf" | "png" | "jpeg"
+    
+    // Convert files via ConvertAPI
+    const conversionOptions = {
+      format: outputFormat,
+      quality: parameters?.quality || "medium" as "low" | "medium" | "high",
+    }
+
+    // Get file URLs - TODO: Generate signed URLs from S3
+    const fileUrls = files.map(f => {
+      if (f.s3Url) return f.s3Url
+      // For now, return placeholder - should be actual S3 signed URL
+      return `https://s3.autoflux.fr/${f.s3Bucket}/${f.s3Key}`
+    })
+    
+    job.progress(40)
+
+    const convertedUrls = await convertAPI.convertBatch(fileUrls, conversionOptions)
+
+    job.progress(80)
+
+    // Create output file records
+    const outputFiles = await Promise.all(
+      convertedUrls.map(async (url, index) => {
+        // TODO: Download and upload to S3, then create file record
+        // For now, store URL directly
+        return {
+          url,
+          format: outputFormat,
+          originalFileId: files[index].id,
+        }
+      })
+    )
 
     job.progress(90)
 

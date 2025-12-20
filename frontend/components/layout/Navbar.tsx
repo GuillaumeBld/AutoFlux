@@ -27,8 +27,8 @@ export function Navbar() {
           <Link
             href="/pricing"
             className={cn(
-              "text-sm font-medium transition-colors hover:text-primary",
-              pathname === "/pricing" ? "text-primary" : "text-muted-foreground"
+              "text-sm font-medium transition-all duration-150 ease-out hover:text-white hover:scale-105",
+              pathname === "/pricing" ? "text-white" : "text-gray-400"
             )}
           >
             Tarification
@@ -36,8 +36,8 @@ export function Navbar() {
           <Link
             href="/docs"
             className={cn(
-              "text-sm font-medium transition-colors hover:text-primary",
-              pathname === "/docs" ? "text-primary" : "text-muted-foreground"
+              "text-sm font-medium transition-all duration-150 ease-out hover:text-white hover:scale-105",
+              pathname === "/docs" ? "text-white" : "text-gray-400"
             )}
           >
             Documentation
