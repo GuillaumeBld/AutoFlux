@@ -947,3 +947,4 @@ curl -X POST https://api.autoflux.fr/api/jobs \
 **Version API** : v1  
 **Statut** : Documentation Complète
 
+

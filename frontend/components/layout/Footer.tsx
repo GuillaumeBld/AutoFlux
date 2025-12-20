@@ -1,0 +1,92 @@
+import Link from "next/link"
+import { Zap } from "lucide-react"
+
+export function Footer() {
+  return (
+    <footer className="border-t bg-background">
+      <div className="container py-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="space-y-4">
+            <div className="flex items-center gap-2">
+              <div className="flex h-6 w-6 items-center justify-center rounded bg-gradient-to-br from-green-600 to-emerald-600">
+                <Zap className="h-4 w-4 text-white" />
+              </div>
+              <span className="font-bold text-gradient">AutoFlux</span>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              Plateforme SaaS pour le traitement automatisé de fichiers AutoCAD DWG.
+            </p>
+          </div>
+          
+          <div>
+            <h3 className="font-semibold mb-4">Produit</h3>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li>
+                <Link href="/features" className="hover:text-foreground transition-colors">
+                  Fonctionnalités
+                </Link>
+              </li>
+              <li>
+                <Link href="/pricing" className="hover:text-foreground transition-colors">
+                  Tarification
+                </Link>
+              </li>
+              <li>
+                <Link href="/docs" className="hover:text-foreground transition-colors">
+                  Documentation
+                </Link>
+              </li>
+            </ul>
+          </div>
+          
+          <div>
+            <h3 className="font-semibold mb-4">Support</h3>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li>
+                <Link href="/help" className="hover:text-foreground transition-colors">
+                  Centre d&apos;aide
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-foreground transition-colors">
+                  Contact
+                </Link>
+              </li>
+              <li>
+                <Link href="/status" className="hover:text-foreground transition-colors">
+                  Statut
+                </Link>
+              </li>
+            </ul>
+          </div>
+          
+          <div>
+            <h3 className="font-semibold mb-4">Légal</h3>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li>
+                <Link href="/privacy" className="hover:text-foreground transition-colors">
+                  Confidentialité
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="hover:text-foreground transition-colors">
+                  Conditions
+                </Link>
+              </li>
+              <li>
+                <Link href="/license" className="hover:text-foreground transition-colors">
+                  Licence
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+        
+        <div className="mt-8 pt-8 border-t text-center text-sm text-muted-foreground">
+          <p>&copy; {new Date().getFullYear()} AutoFlux. Tous droits réservés.</p>
+        </div>
+      </div>
+    </footer>
+  )
+}
+
