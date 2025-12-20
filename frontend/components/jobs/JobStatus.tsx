@@ -10,7 +10,7 @@ interface JobStatusProps {
 }
 
 const statusConfig = {
-  [JOB_STATUS.PENDING]: {
+  [JOB_STATUS.QUEUED]: {
     icon: Clock,
     color: "text-yellow-600 dark:text-yellow-400",
     bgColor: "bg-yellow-100 dark:bg-yellow-900/20",
