@@ -79,6 +79,9 @@ export function Footer() {
         
         <div className="mt-8 pt-8 border-t border-gray-800 text-center text-sm text-gray-400">
           <p>&copy; {new Date().getFullYear()} AutoFlux. Tous droits réservés.</p>
+          <p className="mt-2 text-xs text-gray-500">
+            by <span className="text-gray-400 font-medium">QualiaAI</span>
+          </p>
         </div>
       </div>
     </footer>

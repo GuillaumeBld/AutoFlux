@@ -12,16 +12,23 @@ export const metadata: Metadata = {
   description: "Plateforme SaaS pour le traitement automatisé par lots de fichiers AutoCAD DWG",
 }
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+}
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
   return (
-    <html lang="fr" className="dark">
-      <body className={inter.className}>
+    <html lang="fr" className="dark" style={{ overflowX: 'hidden', width: '100%' }}>
+      <body className={inter.className} style={{ overflowX: 'hidden', width: '100%', position: 'relative' }}>
         <ArchitectBackground />
-        <div className="relative z-10">
+        <div className="relative z-10" style={{ width: '100%', overflowX: 'hidden' }}>
           <QueryProvider>
             <AuthProvider>
               {children}
