@@ -90,10 +90,20 @@ curl -sSL https://your-repo/QUICKSTART_DEPLOYMENT.sh | bash
 
 ## Documentation
 
-- [Documentation complète](README_DOCUMENTATION.md) - Package de documentation complet
-- [Guide de la stack technique](autocad_automation_tech_stack.md) - Détails de l'architecture technique
-- [Guide de déploiement](DEPLOYMENT_VPS_DOKPLOY.md) - Instructions de déploiement VPS
-- [Liste de démarrage](STARTER_CHECKLIST.md) - Calendrier d'implémentation
+### Documentation Technique
+
+- [Architecture](docs/ARCHITECTURE.md) - Architecture système complète
+- [Schéma de Base de Données](docs/DATABASE_SCHEMA.md) - Structure PostgreSQL détaillée
+- [Documentation API](docs/API_DOCUMENTATION.md) - API REST complète
+- [Guide de Développement](docs/DEVELOPMENT.md) - Standards et bonnes pratiques
+- [Structure du Projet](docs/PROJECT_STRUCTURE.md) - Organisation des fichiers
+
+### Documentation de Déploiement
+
+- [Guide de Déploiement VPS](docs/DEPLOYMENT_VPS_DOKPLOY.md) - Instructions de déploiement VPS
+- [Stack Technique](docs/autocad_automation_tech_stack.md) - Détails de l'architecture technique
+- [Liste de Démarrage](docs/STARTER_CHECKLIST.md) - Calendrier d'implémentation
+- [Documentation Complète](docs/README_DOCUMENTATION.md) - Package de documentation complet
 
 ## Structure du Projet
 
@@ -101,13 +111,19 @@ curl -sSL https://your-repo/QUICKSTART_DEPLOYMENT.sh | bash
 AutoFlux/
 ├── frontend/          # Application Next.js
 ├── backend/           # Serveur API Express.js
-├── worker/           # Workers de traitement des tâches
-├── prisma/           # Schéma de base de données et migrations
-├── docs/             # Fichiers de documentation
+├── workers/           # Workers de traitement des tâches
+├── docs/              # Documentation complète
+│   ├── ARCHITECTURE.md
+│   ├── DATABASE_SCHEMA.md
+│   ├── API_DOCUMENTATION.md
+│   ├── DEVELOPMENT.md
+│   └── PROJECT_STRUCTURE.md
 ├── docker-compose.yml
-├── LICENSE           # Licence AGPL-3.0
+├── LICENSE            # Licence AGPL-3.0
 └── README.md
 ```
+
+Voir [Structure du Projet](docs/PROJECT_STRUCTURE.md) pour les détails complets.
 
 ## Contribution
 
