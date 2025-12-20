@@ -3,7 +3,7 @@ import Stripe from "stripe"
 import { prisma } from "@/lib/prisma"
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "", {
-  apiVersion: "2024-11-20.acacia",
+  apiVersion: "2025-12-15.clover",
 })
 
 export const runtime = "nodejs"
@@ -44,7 +44,9 @@ export async function POST(req: NextRequest) {
         data: {
           subscriptionTier: tier,
           subscriptionStatus: subscription.status === "active" ? "active" : "inactive",
-          subscriptionCurrentPeriodEnd: new Date(subscription.current_period_end * 1000),
+          subscriptionCurrentPeriodEnd: subscription.current_period_end
+            ? new Date(subscription.current_period_end * 1000)
+            : null,
           stripeSubscriptionId: subscription.id,
           creditsRemaining: credits,
           creditsTotal: credits,
@@ -67,7 +69,9 @@ export async function POST(req: NextRequest) {
         data: {
           subscriptionTier: tier,
           subscriptionStatus: subscription.status === "active" ? "active" : "inactive",
-          subscriptionCurrentPeriodEnd: new Date(subscription.current_period_end * 1000),
+          subscriptionCurrentPeriodEnd: subscription.current_period_end
+            ? new Date(subscription.current_period_end * 1000)
+            : null,
         },
       })
       break

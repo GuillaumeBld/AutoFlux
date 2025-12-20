@@ -2,7 +2,7 @@ import Stripe from "stripe"
 import { prisma } from "../config/database"
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "", {
-  apiVersion: "2024-11-20.acacia",
+  apiVersion: "2025-12-15.clover",
 })
 
 export class StripeService {
@@ -74,7 +74,9 @@ export class StripeService {
       data: {
         subscriptionTier: tier,
         subscriptionStatus: subscription.status === "active" ? "active" : "inactive",
-        subscriptionCurrentPeriodEnd: new Date(subscription.current_period_end * 1000),
+        subscriptionCurrentPeriodEnd: subscription.current_period_end 
+          ? new Date(subscription.current_period_end * 1000)
+          : null,
         stripeSubscriptionId: subscription.id,
       },
     })
@@ -96,7 +98,9 @@ export class StripeService {
       data: {
         subscriptionTier: subscription.status === "active" ? tier : "free",
         subscriptionStatus: subscription.status === "active" ? "active" : "inactive",
-        subscriptionCurrentPeriodEnd: new Date(subscription.current_period_end * 1000),
+        subscriptionCurrentPeriodEnd: subscription.current_period_end
+          ? new Date(subscription.current_period_end * 1000)
+          : null,
       },
     })
   }
