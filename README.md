@@ -2,160 +2,159 @@
 
 ![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)
 
-**AutoFlux** is an open-source SaaS platform for automated batch processing of AutoCAD DWG files. Built for CAD professionals, engineering firms, and architects who need to convert, extract, and process DWG files at scale.
+**AutoFlux** est une plateforme SaaS open-source pour le traitement automatisé par lots de fichiers AutoCAD DWG. Conçue pour les professionnels CAD, les entreprises d'ingénierie et les architectes qui ont besoin de convertir, extraire et traiter des fichiers DWG à grande échelle.
 
-## Features
+## Fonctionnalités
 
-- **Batch DWG Processing**: Convert multiple DWG files to PDF, PNG, or JPEG formats
-- **Metadata Extraction**: Extract data and properties from DWG files
-- **Job Queue Management**: Reliable background processing with real-time status updates
-- **User Dashboard**: Track processing history, download results, and manage templates
-- **Subscription Tiers**: Freemium model with flexible pricing options
-- **API Integration**: RESTful API for programmatic access
-- **Template System**: Save and reuse processing configurations
+- **Traitement par lots DWG** : Convertir plusieurs fichiers DWG en formats PDF, PNG ou JPEG
+- **Extraction de métadonnées** : Extraire les données et propriétés des fichiers DWG
+- **Gestion de file d'attente** : Traitement en arrière-plan fiable avec mises à jour de statut en temps réel
+- **Tableau de bord utilisateur** : Suivre l'historique de traitement, télécharger les résultats et gérer les modèles
+- **Niveaux d'abonnement** : Modèle freemium avec options de tarification flexibles
+- **Intégration API** : API RESTful pour un accès programmatique
+- **Système de modèles** : Enregistrer et réutiliser les configurations de traitement
 
-## Tech Stack
+## Stack Technique
 
 ### Frontend
-- **Next.js 14** - React framework with server-side rendering
-- **TypeScript** - Type-safe development
-- **Tailwind CSS** - Utility-first styling
-- **shadcn/ui** - Accessible component library
-- **React Query** - Data fetching and caching
+- **Next.js 14** - Framework React avec rendu côté serveur
+- **TypeScript** - Développement avec typage fort
+- **Tailwind CSS** - Style utilitaire-first
+- **shadcn/ui** - Bibliothèque de composants accessibles
+- **React Query** - Récupération et mise en cache des données
 
 ### Backend
-- **Node.js 20** - Runtime environment
-- **Express.js** - Web application framework
-- **PostgreSQL 15** - Primary database
-- **Redis** - Caching and job queue
-- **Bull Queue** - Job processing system
-- **Prisma** - Database ORM
+- **Node.js 20** - Environnement d'exécution
+- **Express.js** - Framework d'application web
+- **PostgreSQL 15** - Base de données principale
+- **Redis** - Cache et file d'attente
+- **Bull Queue** - Système de traitement des tâches
+- **Prisma** - ORM de base de données
 
 ### Infrastructure
-- **VPS + Dokploy** - Container orchestration
-- **AWS S3** - File storage
-- **ConvertAPI** - DWG conversion service
-- **Stripe** - Payment processing
-- **Traefik** - Reverse proxy and SSL termination
+- **VPS + Dokploy** - Orchestration de conteneurs
+- **AWS S3** - Stockage de fichiers
+- **ConvertAPI** - Service de conversion DWG
+- **Stripe** - Traitement des paiements
+- **Traefik** - Reverse proxy et terminaison SSL
 
-## Quick Start
+## Démarrage Rapide
 
-### Prerequisites
+### Prérequis
 
-- Node.js 20+ and npm
+- Node.js 20+ et npm
 - PostgreSQL 15+
 - Redis 7+
-- Docker and Docker Compose (for deployment)
+- Docker et Docker Compose (pour le déploiement)
 
 ### Installation
 
-1. Clone the repository:
+1. Cloner le dépôt :
 ```bash
 git clone https://github.com/GuillaumeBld/AutoFlux.git
 cd AutoFlux
 ```
 
-2. Install dependencies:
+2. Installer les dépendances :
 ```bash
 npm install
 ```
 
-3. Set up environment variables:
+3. Configurer les variables d'environnement :
 ```bash
 cp .env.example .env
-# Edit .env with your configuration
+# Éditer .env avec votre configuration
 ```
 
-4. Set up the database:
+4. Configurer la base de données :
 ```bash
 npx prisma migrate dev
 npx prisma generate
 ```
 
-5. Start the development server:
+5. Démarrer le serveur de développement :
 ```bash
 npm run dev
 ```
 
-Visit `http://localhost:3000` to access the application.
+Visitez `http://localhost:3000` pour accéder à l'application.
 
-## Deployment
+## Déploiement
 
-For production deployment, see the [deployment documentation](DEPLOYMENT_VPS_DOKPLOY.md).
+Pour le déploiement en production, consultez la [documentation de déploiement](DEPLOYMENT_VPS_DOKPLOY.md).
 
-Quick deployment with Dokploy:
+Déploiement rapide avec Dokploy :
 ```bash
 curl -sSL https://your-repo/QUICKSTART_DEPLOYMENT.sh | bash
 ```
 
 ## Documentation
 
-- [Complete Documentation](README_DOCUMENTATION.md) - Full documentation package
-- [Tech Stack Guide](autocad_automation_tech_stack.md) - Technical architecture details
-- [Deployment Guide](DEPLOYMENT_VPS_DOKPLOY.md) - VPS deployment instructions
-- [Starter Checklist](STARTER_CHECKLIST.md) - Implementation timeline
+- [Documentation complète](README_DOCUMENTATION.md) - Package de documentation complet
+- [Guide de la stack technique](autocad_automation_tech_stack.md) - Détails de l'architecture technique
+- [Guide de déploiement](DEPLOYMENT_VPS_DOKPLOY.md) - Instructions de déploiement VPS
+- [Liste de démarrage](STARTER_CHECKLIST.md) - Calendrier d'implémentation
 
-## Project Structure
+## Structure du Projet
 
 ```
 AutoFlux/
-├── frontend/          # Next.js application
-├── backend/           # Express.js API server
-├── worker/           # Job processing workers
-├── prisma/           # Database schema and migrations
-├── docs/             # Documentation files
+├── frontend/          # Application Next.js
+├── backend/           # Serveur API Express.js
+├── worker/           # Workers de traitement des tâches
+├── prisma/           # Schéma de base de données et migrations
+├── docs/             # Fichiers de documentation
 ├── docker-compose.yml
-├── LICENSE           # AGPL-3.0 License
+├── LICENSE           # Licence AGPL-3.0
 └── README.md
 ```
 
-## Contributing
+## Contribution
 
-Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
+Les contributions sont les bienvenues ! N'hésitez pas à soumettre une Pull Request. Pour les changements majeurs, veuillez d'abord ouvrir une issue pour discuter de ce que vous souhaitez modifier.
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+1. Forker le dépôt
+2. Créer votre branche de fonctionnalité (`git checkout -b feature/MaFonctionnalite`)
+3. Commiter vos changements (`git commit -m 'Ajouter MaFonctionnalite'`)
+4. Pousser vers la branche (`git push origin feature/MaFonctionnalite`)
+5. Ouvrir une Pull Request
 
-## License
+## Licence
 
-This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**.
+Ce projet est sous licence **GNU Affero General Public License v3.0 (AGPL-3.0)**.
 
-See the [LICENSE](LICENSE) file for the full license text.
+Consultez le fichier [LICENSE](LICENSE) pour le texte complet de la licence.
 
-### What does AGPL-3.0 mean?
+### Que signifie AGPL-3.0 ?
 
-The AGPL-3.0 is a copyleft license that requires:
-- Anyone who uses or modifies the software must make their source code available
-- If you run a modified version on a server, you must provide the source code to users
-- All modifications must be released under the same license
+L'AGPL-3.0 est une licence copyleft qui exige :
+- Toute personne qui utilise ou modifie le logiciel doit rendre son code source disponible
+- Si vous exécutez une version modifiée sur un serveur, vous devez fournir le code source aux utilisateurs
+- Toutes les modifications doivent être publiées sous la même licence
 
-This ensures that improvements to the software remain open source and available to the community.
+Cela garantit que les améliorations du logiciel restent open source et disponibles à la communauté.
 
 ## Support
 
-For questions, issues, or feature requests:
-- Open an issue on [GitHub](https://github.com/GuillaumeBld/AutoFlux/issues)
-- Check the [documentation](README_DOCUMENTATION.md) for detailed guides
+Pour les questions, problèmes ou demandes de fonctionnalités :
+- Ouvrir une issue sur [GitHub](https://github.com/GuillaumeBld/AutoFlux/issues)
+- Consulter la [documentation](README_DOCUMENTATION.md) pour des guides détaillés
 
-## Roadmap
+## Feuille de Route
 
-- [ ] Advanced DWG processing options
-- [ ] Batch layer filtering
-- [ ] Custom conversion templates
-- [ ] API rate limiting and quotas
-- [ ] Webhook notifications
-- [ ] Multi-format export support
+- [ ] Options avancées de traitement DWG
+- [ ] Filtrage par lots de calques
+- [ ] Modèles de conversion personnalisés
+- [ ] Limitation de débit API et quotas
+- [ ] Notifications webhook
+- [ ] Support d'export multi-format
 
-## Acknowledgments
+## Remerciements
 
-- Built with modern web technologies
-- Inspired by the need for accessible CAD automation tools
-- Community-driven development
+- Construit avec des technologies web modernes
+- Inspiré par le besoin d'outils d'automatisation CAD accessibles
+- Développement axé sur la communauté
 
 ---
 
-**AutoFlux** - Automating AutoCAD workflows, one batch at a time.
-
+**AutoFlux** - Automatiser les flux de travail AutoCAD, un lot à la fois.
