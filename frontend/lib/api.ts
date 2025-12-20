@@ -1,3 +1,5 @@
+import axios from "axios"
+
 // Helper to get auth token from session
 const getAuthToken = async (): Promise<string | null> => {
   if (typeof window === "undefined") return null
@@ -16,6 +18,25 @@ const getAuthToken = async (): Promise<string | null> => {
     return null
   }
 }
+
+// Axios instance for hooks
+const api = axios.create({
+  baseURL: "/api",
+  headers: {
+    "Content-Type": "application/json",
+  },
+})
+
+// Add request interceptor to include auth token
+api.interceptors.request.use(async (config) => {
+  const token = await getAuthToken()
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`
+  }
+  return config
+})
+
+export default api
 
 export const jobs = {
   list: async () => {

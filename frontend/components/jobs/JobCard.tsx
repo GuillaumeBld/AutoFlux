@@ -101,7 +101,7 @@ export function JobCard({ job }: JobCardProps) {
       
       <CardFooter className="flex justify-between">
         <Button variant="ghost" size="sm" asChild className="hover:bg-gray-900/80 hover:scale-105">
-          <Link href={`/dashboard/jobs/${id}`} className="group/link">
+          <Link href={`/jobs/${id}`} className="group/link">
             Voir les détails
             <span className="inline-block ml-1 transition-transform duration-150 group-hover/link:translate-x-1">→</span>
           </Link>

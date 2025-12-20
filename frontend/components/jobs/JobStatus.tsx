@@ -5,7 +5,7 @@ import { JOB_STATUS, JOB_STATUS_LABELS } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 
 interface JobStatusProps {
-  status: keyof typeof JOB_STATUS
+  status: string
   className?: string
 }
 
