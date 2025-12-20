@@ -3,13 +3,19 @@
 import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { signOut, useSession } from "next-auth/react"
 import { Menu, X, Zap, User, LogOut, Settings } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 export function Header() {
+  const { data: session } = useSession()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const pathname = usePathname()
+
+  const handleSignOut = () => {
+    signOut({ callbackUrl: "/login" })
+  }
 
   const navItems = [
     { href: "/dashboard", label: "Tableau de bord" },
@@ -19,11 +25,11 @@ export function Header() {
   ]
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b border-gray-800 bg-black/95 backdrop-blur supports-[backdrop-filter]:bg-black/80">
       <div className="container flex h-16 items-center justify-between">
         <div className="flex items-center gap-6">
           <Link href="/dashboard" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-green-600 to-emerald-600">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-gray-400 via-gray-300 to-white shadow-lg shadow-gray-900/50">
               <Zap className="h-5 w-5 text-white" />
             </div>
             <span className="text-xl font-bold text-gradient">AutoFlux</span>
@@ -54,10 +60,10 @@ export function Header() {
                 <Settings className="h-5 w-5" />
               </Link>
             </Button>
-            <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon" title={session?.user?.email}>
               <User className="h-5 w-5" />
             </Button>
-            <Button variant="ghost" size="sm">
+            <Button variant="ghost" size="sm" onClick={handleSignOut}>
               <LogOut className="h-4 w-4 mr-2" />
               Déconnexion
             </Button>
@@ -105,7 +111,10 @@ export function Header() {
                 <Settings className="h-4 w-4" />
                 Paramètres
               </Link>
-              <button className="flex items-center gap-2 w-full px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent rounded-md">
+              <button 
+                onClick={handleSignOut}
+                className="flex items-center gap-2 w-full px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent rounded-md"
+              >
                 <LogOut className="h-4 w-4" />
                 Déconnexion
               </button>

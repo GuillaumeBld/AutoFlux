@@ -3,6 +3,7 @@ import { Inter } from "next/font/google"
 import "./globals.css"
 import { QueryProvider } from "@/components/providers/QueryProvider"
 import { AuthProvider } from "@/components/providers/AuthProvider"
+import { ArchitectBackground } from "@/components/layout/ArchitectBackground"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -19,11 +20,14 @@ export default function RootLayout({
   return (
     <html lang="fr" className="dark">
       <body className={inter.className}>
-        <QueryProvider>
-          <AuthProvider>
-            {children}
-          </AuthProvider>
-        </QueryProvider>
+        <ArchitectBackground />
+        <div className="relative z-10">
+          <QueryProvider>
+            <AuthProvider>
+              {children}
+            </AuthProvider>
+          </QueryProvider>
+        </div>
       </body>
     </html>
   )

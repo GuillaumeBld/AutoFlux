@@ -63,10 +63,10 @@ export function RegisterForm() {
   }
 
   return (
-    <Card className="w-full max-w-md mx-auto shadow-xl border-0">
+    <Card className="w-full max-w-md mx-auto shadow-2xl border-gray-700/50 bg-black/90 backdrop-blur-sm">
       <CardHeader className="space-y-1 text-center">
         <CardTitle className="text-3xl font-bold text-gradient">Créer un compte</CardTitle>
-        <CardDescription className="text-base">
+        <CardDescription className="text-base text-gray-400">
           Commencez votre essai gratuit aujourd&apos;hui
         </CardDescription>
       </CardHeader>

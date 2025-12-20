@@ -10,17 +10,19 @@ import { formatDate } from "@/lib/utils"
 import { cn } from "@/lib/utils"
 
 interface JobCardProps {
-  id: string
-  name: string
-  status: keyof typeof JOB_STATUS
-  progress?: number
-  createdAt: string
-  completedAt?: string
-  fileCount?: number
+  job: {
+    id: string
+    jobType: string
+    status: string
+    progress?: number
+    createdAt: string
+    completedAt?: string | null
+    inputFiles?: any[]
+  }
 }
 
 const statusConfig = {
-  [JOB_STATUS.PENDING]: {
+  [JOB_STATUS.QUEUED]: {
     icon: Clock,
     color: "text-yellow-600 dark:text-yellow-400",
     bgColor: "bg-yellow-100 dark:bg-yellow-900/20",
@@ -47,20 +49,23 @@ const statusConfig = {
   },
 }
 
-export function JobCard({ id, name, status, progress, createdAt, completedAt, fileCount }: JobCardProps) {
-  const config = statusConfig[status]
+export function JobCard({ job }: JobCardProps) {
+  const { id, jobType, status, progress, createdAt, completedAt, inputFiles } = job
+  const statusKey = status as keyof typeof JOB_STATUS
+  const config = statusConfig[statusKey] || statusConfig[JOB_STATUS.QUEUED]
   const Icon = config.icon
-  const isProcessing = status === JOB_STATUS.PROCESSING
+  const isProcessing = status === "processing"
+  const fileCount = inputFiles?.length || 0
 
   return (
-    <Card className="card-hover group">
+    <Card className="card-hover group border-gray-800">
       <CardHeader>
         <div className="flex items-start justify-between">
           <div className="flex-1">
             <CardTitle className="text-lg mb-2 group-hover:text-primary transition-colors">
-              {name}
+              {jobType.replace("_", " ").replace(/\b\w/g, (l) => l.toUpperCase())}
             </CardTitle>
-            <div className="flex items-center gap-4 text-sm text-muted-foreground">
+            <div className="flex items-center gap-4 text-sm text-gray-400">
               <div className="flex items-center gap-1">
                 <Calendar className="h-4 w-4" />
                 {formatDate(createdAt)}
@@ -76,7 +81,7 @@ export function JobCard({ id, name, status, progress, createdAt, completedAt, fi
           <div className={cn("flex items-center gap-2 px-3 py-1 rounded-full", config.bgColor)}>
             <Icon className={cn("h-4 w-4", config.color, isProcessing && "animate-spin")} />
             <span className={cn("text-sm font-medium", config.color)}>
-              {JOB_STATUS_LABELS[status]}
+              {JOB_STATUS_LABELS[statusKey] || status}
             </span>
           </div>
         </div>

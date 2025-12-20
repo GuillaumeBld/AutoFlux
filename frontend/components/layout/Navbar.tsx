@@ -10,10 +10,10 @@ export function Navbar() {
   const pathname = usePathname()
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <nav className="sticky top-0 z-50 w-full border-b border-gray-800 bg-black/95 backdrop-blur supports-[backdrop-filter]:bg-black/80">
       <div className="container flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-green-600 to-emerald-600">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-gray-400 via-gray-300 to-white shadow-lg shadow-gray-900/50">
             <Zap className="h-5 w-5 text-white" />
           </div>
           <span className="text-xl font-bold text-gradient">AutoFlux</span>
@@ -23,8 +23,8 @@ export function Navbar() {
           <Link
             href="/features"
             className={cn(
-              "text-sm font-medium transition-colors hover:text-primary",
-              pathname === "/features" ? "text-primary" : "text-muted-foreground"
+              "text-sm font-medium transition-colors hover:text-white",
+              pathname === "/features" ? "text-white" : "text-gray-400"
             )}
           >
             Fonctionnalités
