@@ -47,3 +47,4 @@ Après le rebuild, les logs devraient montrer :
 - ✅ Le conteneur démarre correctement
 - ✅ "Server running on port 3001" dans les logs
 
+

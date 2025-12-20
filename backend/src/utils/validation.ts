@@ -15,3 +15,4 @@ export const createJobSchema = z.object({
 
 export type CreateJobInput = z.infer<typeof createJobSchema>
 
+

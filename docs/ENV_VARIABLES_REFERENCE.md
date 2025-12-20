@@ -215,3 +215,4 @@ node -e "require('dotenv').config({path: '.env.local'}); console.log(Object.keys
 4. **Vérifiez les permissions** des credentials AWS (IAM policies)
 5. **Testez les webhooks Stripe** avec Stripe CLI avant la production
 
+

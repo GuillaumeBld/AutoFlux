@@ -29,3 +29,4 @@ Pour le déploiement sur Dokploy, la variable `DATABASE_URL` sera automatiquemen
 
 Prisma lira automatiquement cette variable depuis `process.env.DATABASE_URL` comme défini dans `schema.prisma`.
 
+

@@ -10,3 +10,4 @@ export const useJobStore = create<JobState>((set) => ({
   setSelectedJobId: (id) => set({ selectedJobId: id }),
 }))
 
+

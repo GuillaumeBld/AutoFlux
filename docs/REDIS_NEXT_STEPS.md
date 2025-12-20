@@ -90,3 +90,4 @@ Pour l'instant, non. Redis fonctionne avec les paramètres par défaut. Vous pou
 ### Comment savoir si Redis est prêt ?
 Vérifiez les logs dans l'onglet "Logs". Si vous voyez "Ready to accept connections", Redis est prêt !
 
+

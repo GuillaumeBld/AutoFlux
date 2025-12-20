@@ -168,3 +168,4 @@ Une fois Redis créé et fonctionnel :
 3. ✅ Testez la connexion depuis votre backend
 4. ✅ Passez à la configuration du backend avec toutes les variables d'environnement
 
+

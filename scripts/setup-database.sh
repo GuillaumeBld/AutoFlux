@@ -34,3 +34,4 @@ echo ""
 echo "Pour ouvrir Prisma Studio:"
 echo "  cd backend && npx prisma studio"
 
+

@@ -69,13 +69,15 @@ export class StripeService {
     const priceId = subscription.items.data[0]?.price.id
     const tier = this.getTierFromPriceId(priceId)
 
+    const periodEnd = (subscription as any).current_period_end as number | undefined
+
     await prisma.user.update({
       where: { id: userId },
       data: {
         subscriptionTier: tier,
         subscriptionStatus: subscription.status === "active" ? "active" : "inactive",
-        subscriptionCurrentPeriodEnd: subscription.current_period_end 
-          ? new Date(subscription.current_period_end * 1000)
+        subscriptionCurrentPeriodEnd: periodEnd 
+          ? new Date(periodEnd * 1000)
           : null,
         stripeSubscriptionId: subscription.id,
       },
@@ -93,13 +95,15 @@ export class StripeService {
     const priceId = subscription.items.data[0]?.price.id
     const tier = this.getTierFromPriceId(priceId)
 
+    const periodEnd = (subscription as any).current_period_end as number | undefined
+
     await prisma.user.update({
       where: { id: userId },
       data: {
         subscriptionTier: subscription.status === "active" ? tier : "free",
         subscriptionStatus: subscription.status === "active" ? "active" : "inactive",
-        subscriptionCurrentPeriodEnd: subscription.current_period_end
-          ? new Date(subscription.current_period_end * 1000)
+        subscriptionCurrentPeriodEnd: periodEnd
+          ? new Date(periodEnd * 1000)
           : null,
       },
     })

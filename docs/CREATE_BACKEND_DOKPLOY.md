@@ -163,3 +163,4 @@ Ces variables peuvent être ajoutées plus tard quand vous aurez les credentials
 
 Pour l'instant, le backend peut démarrer sans ces variables, mais certaines fonctionnalités ne fonctionneront pas jusqu'à ce qu'elles soient configurées.
 
+
