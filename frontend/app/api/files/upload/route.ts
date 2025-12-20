@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { getServerSession } from "next-auth"
 import { authOptions } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
-import { s3Service } from "../../../../backend/src/services/s3.service"
+import { s3Service } from "@/lib/s3.service"
 
 const MAX_FILE_SIZE = 100 * 1024 * 1024 // 100MB
 
