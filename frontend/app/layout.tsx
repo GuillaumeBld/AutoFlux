@@ -3,7 +3,7 @@ import { Inter } from "next/font/google"
 import "./globals.css"
 import { QueryProvider } from "@/components/providers/QueryProvider"
 import { AuthProvider } from "@/components/providers/AuthProvider"
-import { ArchitectBackground } from "@/components/layout/ArchitectBackground"
+import ArchitectBackground from "@/components/layout/ArchitectBackground"
 
 const inter = Inter({ subsets: ["latin"] })
 
