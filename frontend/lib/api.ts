@@ -1,10 +1,31 @@
+// Helper to get auth token from session
+const getAuthToken = async (): Promise<string | null> => {
+  if (typeof window === "undefined") return null
+  
+  try {
+    const { getSession } = await import("next-auth/react")
+    const session = await getSession()
+    if (!session) return null
+    
+    // For NextAuth, token is in the session cookie
+    // We need to get it from the API route that handles auth
+    const res = await fetch("/api/auth/session")
+    const data = await res.json()
+    return data.accessToken || null
+  } catch {
+    return null
+  }
+}
+
 export const jobs = {
   list: async () => {
     const res = await fetch("/api/jobs")
+    if (!res.ok) throw new Error(`Failed to fetch jobs: ${res.statusText}`)
     return res.json()
   },
   get: async (id: string) => {
     const res = await fetch(`/api/jobs/${id}`)
+    if (!res.ok) throw new Error(`Failed to fetch job: ${res.statusText}`)
     return res.json()
   },
   create: async (data: any) => {
@@ -13,10 +34,15 @@ export const jobs = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     })
+    if (!res.ok) {
+      const error = await res.json()
+      throw new Error(error.error || `Failed to create job: ${res.statusText}`)
+    }
     return res.json()
   },
   cancel: async (id: string) => {
     const res = await fetch(`/api/jobs/${id}`, { method: "DELETE" })
+    if (!res.ok) throw new Error(`Failed to cancel job: ${res.statusText}`)
     return res.json()
   },
 }

@@ -1,63 +1,313 @@
+# ============================================
 # Dependencies
+# ============================================
 node_modules/
+.pnp
+.pnp.js
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-package-lock.json
-yarn.lock
+pnpm-debug.log*
+lerna-debug.log*
 
-# Environment variables
+# Note: package-lock.json and yarn.lock are typically committed
+# Uncomment if you don't want to commit them
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# ============================================
+# Environment Variables
+# ============================================
 .env
+.env.*
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
+.env*.local
+!.env.example
+!.env.template
 
-# Build outputs
-.next/
-out/
+# ============================================
+# Build Outputs
+# ============================================
+# TypeScript
 dist/
 build/
 *.tsbuildinfo
+*.tsbuildinfo.*
 
-# IDE
+# Next.js
+.next/
+out/
+.next/cache
+.vercel
+
+# Compiled output
+*.js.map
+*.d.ts.map
+
+# ============================================
+# Prisma
+# ============================================
+# Generated Prisma Client (generated on install)
+# Note: prisma/migrations/ should be COMMITTED
+node_modules/.prisma/
+node_modules/@prisma/
+
+# ============================================
+# IDE & Editor
+# ============================================
+# VSCode
 .vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# JetBrains (IntelliJ, WebStorm, etc.)
 .idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Vim
 *.swp
 *.swo
 *~
+.netrwhist
 
-# OS
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# ============================================
+# Operating System
+# ============================================
+# macOS
 .DS_Store
-.DS_Store?
+.AppleDouble
+.LSOverride
 ._*
+.DocumentRevisions-V100
+.fseventsd
 .Spotlight-V100
+.TemporaryItems
 .Trashes
-ehthumbs.db
-Thumbs.db
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
 
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ============================================
 # Logs
+# ============================================
 logs/
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.pnpm-debug.log*
 
+# ============================================
 # Database
+# ============================================
 *.db
 *.sqlite
 *.sqlite3
+*.db-shm
+*.db-wal
+*.sqlite-wal
+*.sqlite-shm
 
+# ============================================
+# Redis & Cache
+# ============================================
+*.rdb
+dump.rdb
+redis-data/
+
+# ============================================
 # Docker
-.dockerignore
+# ============================================
+# Note: .dockerignore should be committed
+.docker/
+docker-compose.override.yml
+*.log
 
-# Temporary files
+# ============================================
+# Testing & Coverage
+# ============================================
+coverage/
+.nyc_output/
+*.lcov
+.jest/
+.coverage
+htmlcov/
+.tox/
+.pytest_cache/
+.hypothesis/
+
+# ============================================
+# Temporary Files
+# ============================================
 tmp/
 temp/
 *.tmp
+*.temp
+*.bak
+*.backup
+*.swp
+.cache/
 
-# Prisma
-prisma/migrations/
+# ============================================
+# Uploads & User Content
+# ============================================
+uploads/
+public/uploads/
+storage/
+files/
+*.dwg
+*.dxf
+*.dwf
+*.pdf
+# Uncomment if you don't want to commit example files
+# !uploads/.gitkeep
 
-# Testing
-coverage/
-.nyc_output/
+# ============================================
+# Bull Queue & Redis
+# ============================================
+queue/
+bull-board/
 
+# ============================================
+# Next.js Specific
+# ============================================
+# Note: next-env.d.ts should be committed
+.next/
+out/
+.vercel
+.swc/
 
+# ============================================
+# TypeScript
+# ============================================
+*.tsbuildinfo
+dist/
+build/
+.tsbuildinfo
+
+# ============================================
+# Misc
+# ============================================
+# Optional: uncomment if you use these
+# .turbo
+# .cache
+# .parcel-cache
+
+# Local Netlify folder
+.netlify
+
+# Storybook build outputs
+storybook-static
+
+# Temporary folders
+.cache/
+.parcel-cache/
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local env files
+.env*.local
+
+# Vercel
+.vercel
+
+# Turborepo
+.turbo
+
+# SvelteKit
+.svelte-kit
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional stylelint cache
+.stylelintcache
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# dotenv environment variable files
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
+# Stores VSCode versions used for testing VSCode extensions
+.vscode-test
+
+# yarn v2
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
