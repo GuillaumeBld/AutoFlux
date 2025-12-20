@@ -159,7 +159,7 @@ export function FileUpload({ onFileUploaded }: FileUploadProps) {
                   ) : fileObj.status === "completed" ? (
                     <CheckCircle2 className="h-5 w-5 text-green-600 flex-shrink-0" />
                   ) : (
-                    <File className="h-5 w-5 text-muted-foreground flex-shrink-0" />
+                  <File className="h-5 w-5 text-muted-foreground flex-shrink-0" />
                   )}
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium truncate">{fileObj.file.name}</p>

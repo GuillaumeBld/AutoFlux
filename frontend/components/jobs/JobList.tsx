@@ -67,8 +67,8 @@ export function JobList() {
         </div>
         <Button variant="gradient" size="lg" asChild>
           <Link href="/dashboard?new=job">
-            <Plus className="h-5 w-5 mr-2" />
-            Nouveau Job
+          <Plus className="h-5 w-5 mr-2" />
+          Nouveau Job
           </Link>
         </Button>
       </div>

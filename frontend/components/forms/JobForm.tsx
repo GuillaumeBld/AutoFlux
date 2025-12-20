@@ -106,7 +106,7 @@ export function JobForm({ fileIds: initialFileIds = [] }: JobFormProps) {
             {uploadedFileIds.length > 0 && (
               <div className="rounded-lg bg-muted p-3 mt-2">
                 <p className="text-sm font-medium">{uploadedFileIds.length} fichier(s) prêt(s)</p>
-              </div>
+            </div>
             )}
           </div>
 

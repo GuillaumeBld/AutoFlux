@@ -53,13 +53,15 @@ Documentation complète de toutes les variables d'environnement nécessaires.
 |----------|-------------|---------|--------|
 | `CONVERTAPI_SECRET` | Clé API ConvertAPI | `your-api-key` | ✅ Oui |
 
-### AWS S3
+### AWS S3 / MinIO
 | Variable | Description | Exemple | Requis |
 |----------|-------------|---------|--------|
-| `AWS_REGION` | Région AWS | `us-east-1` | ✅ Oui |
-| `AWS_ACCESS_KEY_ID` | Access Key ID AWS | `AKIA...` | ✅ Oui |
-| `AWS_SECRET_ACCESS_KEY` | Secret Access Key AWS | `your-secret-key` | ✅ Oui |
-| `AWS_S3_BUCKET_NAME` | Nom du bucket S3 | `autoflux-files` | ✅ Oui |
+| `AWS_REGION` | Région AWS/MinIO | `us-east-1` | ✅ Oui |
+| `AWS_ACCESS_KEY_ID` | Access Key ID | `AKIA...` (AWS) ou `minio-access-key` (MinIO) | ✅ Oui |
+| `AWS_SECRET_ACCESS_KEY` | Secret Access Key | `your-secret-key` | ✅ Oui |
+| `AWS_S3_BUCKET_NAME` | Nom du bucket | `autoflux-files` | ✅ Oui |
+| `AWS_ENDPOINT` | Endpoint MinIO (optionnel pour AWS) | `http://minio:9000` | ⚠️ Requis pour MinIO |
+| `AWS_FORCE_PATH_STYLE` | Force path style (MinIO) | `true` | ⚠️ Requis pour MinIO |
 
 ---
 
