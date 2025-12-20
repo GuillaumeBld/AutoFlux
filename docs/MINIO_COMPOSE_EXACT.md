@@ -3,7 +3,7 @@
 ## Mot de Passe Généré
 
 ```
-MINIO_ROOT_PASSWORD=Kx9mP2vR7nQ4wL8tY5sF3hJ6
+MINIO_ROOT_PASSWORD=Ww3SS30b8CY1gcJxTdev2XjWp
 ```
 
 ⚠️ **Sauvegardez ce mot de passe !**
@@ -21,7 +21,7 @@ services:
       minio-data:/data
     environment:
       MINIO_ROOT_USER: minioadmin
-      MINIO_ROOT_PASSWORD: Kx9mP2vR7nQ4wL8tY5sF3hJ6
+      MINIO_ROOT_PASSWORD: Ww3SS30b8CY1gcJxTdev2XjWp
       MINIO_BROWSER_REDIRECT_URL: https://dokploy.qualiaai.fr
     command: server /data --console-address ":9001"
     ports:
@@ -43,7 +43,7 @@ Dans l'onglet **Environment** du service MinIO, ajoutez :
 
 ```env
 MINIO_ROOT_USER=minioadmin
-MINIO_ROOT_PASSWORD=Kx9mP2vR7nQ4wL8tY5sF3hJ6
+MINIO_ROOT_PASSWORD=Ww3SS30b8CY1gcJxTdev2XjWp
 MINIO_BROWSER_REDIRECT_URL=https://dokploy.qualiaai.fr
 ```
 
@@ -56,7 +56,7 @@ MINIO_BROWSER_REDIRECT_URL=https://dokploy.qualiaai.fr
 2. **Accès Console** :
    - URL : `https://dokploy.qualiaai.fr:9001` (si configuré dans Traefik)
    - Login : `minioadmin`
-   - Password : `Kx9mP2vR7nQ4wL8tY5sF3hJ6`
+   - Password : `Ww3SS30b8CY1gcJxTdev2XjWp`
 
 3. **Pour le backend/frontend** :
    - Utilisez `http://minio:9000` (nom du service Docker)
