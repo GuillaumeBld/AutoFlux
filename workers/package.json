@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.956.0",
-    "@aws-sdk/s3-request-presigner": "^3.956.0",
+    "@aws-sdk/s3-request-presigner": "^3.958.0",
     "bull": "^4.12.0",
     "ioredis": "^5.3.2",
     "node-fetch": "^2.7.0"
